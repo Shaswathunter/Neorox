@@ -121,7 +121,7 @@ export default function NeoroxSite({ data = {} }) {
         </section>
 
         {/* Video Gallery */}
-<section className="relative w-full h-screen overflow-hidden">
+<section className="relative w-full overflow-hidden">
   {/* Background YouTube Video */}
   <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
     <iframe
@@ -135,7 +135,7 @@ export default function NeoroxSite({ data = {} }) {
   </div>
 
   {/* Content on top of video */}
-  <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-4 sm:px-12 lg:px-24">
+  <div className="relative z-10 w-full flex-col px-4 sm:px-12 lg:px-24">
     <VideoGallery videos={videos} />
   </div>
 </section>

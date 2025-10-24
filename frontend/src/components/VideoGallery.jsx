@@ -7,41 +7,11 @@ import p4 from "../assets/2.png";
 import p5 from "../assets/6.png";
 
 const reels = [
-  {
-    id: 1,
-    link: "https://www.instagram.com/reel/DOQgHbDk3Ul/",
-    thumbnail: p1,
-    title: "Epic Gaming Moment 1",
-    channel: "@neorox_gaming",
-  },
-  {
-    id: 2,
-    link: "https://www.instagram.com/reel/DPigSiiE6mK/",
-    thumbnail: p2,
-    title: "Epic Gaming Moment 2",
-    channel: "@neorox_gaming",
-  },
-  {
-    id: 3,
-    link: "https://www.instagram.com/reel/DN7NVN2k7Q4/",
-    thumbnail: p3,
-    title: "Epic Gaming Moment 3",
-    channel: "@neorox_gaming",
-  },
-  {
-    id: 4,
-    link: "https://www.instagram.com/reel/DQJBg8Xk3pQ/",
-    thumbnail: p4,
-    title: "Epic Gaming Moment 4",
-    channel: "@neorox_gaming",
-  },
-  {
-    id: 5,
-    link: "https://www.instagram.com/reel/DPLxQhvk3i0/",
-    thumbnail: p5,
-    title: "Epic Gaming Moment 5",
-    channel: "@neorox_gaming",
-  },
+  { id: 1, link: "https://www.instagram.com/reel/DOQgHbDk3Ul/", thumbnail: p1, title: "Epic Gaming Moment 1", channel: "@neorox_gaming" },
+  { id: 2, link: "https://www.instagram.com/reel/DPigSiiE6mK/", thumbnail: p2, title: "Epic Gaming Moment 2", channel: "@neorox_gaming" },
+  { id: 3, link: "https://www.instagram.com/reel/DN7NVN2k7Q4/", thumbnail: p3, title: "Epic Gaming Moment 3", channel: "@neorox_gaming" },
+  { id: 4, link: "https://www.instagram.com/reel/DQJBg8Xk3pQ/", thumbnail: p4, title: "Epic Gaming Moment 4", channel: "@neorox_gaming" },
+  { id: 5, link: "https://www.instagram.com/reel/DPLxQhvk3i0/", thumbnail: p5, title: "Epic Gaming Moment 5", channel: "@neorox_gaming" },
 ];
 
 export default function VideoGallery() {
@@ -53,8 +23,8 @@ export default function VideoGallery() {
         </h2>
 
         {/* Mobile Carousel */}
-        <div className="sm:hidden overflow-x-auto px-2 py-2 flex gap-4 snap-x snap-mandatory scrollbar-hide">
-          {reels.map((r) => (
+        <div className="sm:hidden flex overflow-x-auto gap-4 snap-x snap-mandatory touch-pan-x px-4 scrollbar-hide">
+          {reels.map((r, index) => (
             <motion.a
               key={r.id}
               href={r.link}
@@ -67,7 +37,7 @@ export default function VideoGallery() {
                 boxShadow: "0 0 15px rgba(128,0,255,0.6)",
               }}
               transition={{ duration: 0.4 }}
-              className="snap-start flex-shrink-0 min-w-[220px] cursor-pointer bg-white/5 p-2 rounded-xl border border-purple-700 shadow-lg hover:border-pink-500 hover:text-pink-400 transition-all"
+              className={`snap-start flex-shrink-0 w-[80vw] cursor-pointer bg-white/5 p-2 rounded-xl border border-purple-700 shadow-lg hover:border-pink-500 hover:text-pink-400 transition-all ${index === 0 ? "ml-0" : ""} ${index === reels.length - 1 ? "mr-0" : ""}`}
             >
               <img
                 src={r.thumbnail}
